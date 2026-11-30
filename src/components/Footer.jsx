@@ -341,7 +341,7 @@ export default function Footer() {
       {/* Bottom Footer Row with subtle horizontal divider */}
       <div className="border-t border-[#D0E2F5] py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium">
-          <p>© 2026 Beta Softnet</p>
+          <p>© 2026 BETA Softnet</p>
           <div className="flex flex-wrap items-center gap-6">
             <a href="#" className="hover:text-[#004AAD] transition-colors">
               Privacy Policy

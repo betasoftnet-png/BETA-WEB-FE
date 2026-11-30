@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AuthContext } from '../context/AuthContext';
 import api from '../api';
 import axios from 'axios';
+import ExperienceIntro from './ExperienceIntro';
 
 const JOB_BOARD_API_BASE =
   import.meta.env.DEV ||
@@ -88,6 +89,15 @@ const SEARCH_INDEX = [
     url: '/careers',
     isExternal: false,
     keywords: ['careers', 'jobs', 'hiring', 'openings', 'vacancies', 'apply', 'work', 'positions', 'employment']
+  },
+  {
+    title: 'Experience & Login Guide',
+    description: 'Interactive step-by-step onboarding and account login guide.',
+    category: 'Pages',
+    type: 'Page',
+    url: '/experience',
+    isExternal: false,
+    keywords: ['experience', 'login guide', 'how to sign in', 'onboarding', 'tutorial', 'guide', 'mfa', 'sso']
   },
   {
     title: 'Partners & Sales',
@@ -191,6 +201,23 @@ export default function Navbar() {
   const { user, logout, redirectToSSO } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const [isExperienceIntroActive, setIsExperienceIntroActive] = useState(false);
+
+  const handleExperienceClick = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (isExperienceIntroActive) return;
+    setIsOpen(false);
+    setIsExperienceIntroActive(true);
+  };
+
+  const handleExperienceIntroComplete = () => {
+    setIsExperienceIntroActive(false);
+    navigate('/experience');
+  };
 
   const [isDetecting, setIsDetecting] = useState(false);
   const [detectionError, setDetectionError] = useState(null);
@@ -607,7 +634,9 @@ export default function Navbar() {
   const handleSelectSearchResult = (result) => {
     setIsSearchExpanded(false);
     setSearchQuery('');
-    if (result.isExternal) {
+    if (result.url === '/experience') {
+      handleExperienceClick();
+    } else if (result.isExternal) {
       window.open(result.url, '_blank', 'noopener,noreferrer');
     } else {
       navigate(result.url);
@@ -1259,6 +1288,20 @@ export default function Navbar() {
               ) : (
                 <div className="flex items-center space-x-2 flex-shrink-0 pointer-events-auto">
                   <button
+                    type="button"
+                    onClick={handleExperienceClick}
+                    disabled={isExperienceIntroActive}
+                    className={`flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition duration-300 whitespace-nowrap flex-shrink-0 cursor-pointer ${
+                      location.pathname === '/experience'
+                        ? 'bg-blue-50 text-[#004AAD] border border-[#004AAD]/40 shadow-xs'
+                        : 'bg-white/90 border border-slate-200/90 text-slate-700 hover:text-[#004AAD] hover:bg-slate-100 hover:border-slate-300 shadow-xs'
+                    }`}
+                    title="Experience Onboarding"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-[#004AAD] flex-shrink-0" />
+                    <span className="whitespace-nowrap">Experience</span>
+                  </button>
+                  <button
                     onClick={() => redirectToSSO(location.pathname)}
                     className="flex items-center space-x-1.5 px-4 py-1.5 rounded-full bg-[#004AAD] border border-[#004AAD] text-white hover:bg-[#003882] hover:border-[#003882] transition duration-300 text-xs font-bold cursor-pointer header-signin-btn whitespace-nowrap flex-shrink-0 shadow-md shadow-blue-950/20"
                   >
@@ -1514,6 +1557,19 @@ export default function Navbar() {
                 ) : (
                   <div className="space-y-2 px-3">
                     <button
+                      type="button"
+                      onClick={handleExperienceClick}
+                      disabled={isExperienceIntroActive}
+                      className={`flex items-center justify-center space-x-2 w-full px-4 py-2.5 rounded-lg text-sm font-semibold transition duration-300 cursor-pointer border ${
+                        location.pathname === '/experience'
+                          ? 'bg-blue-50 text-[#004AAD] border border-[#004AAD]/40 shadow-xs'
+                          : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-[#004AAD]'
+                      }`}
+                    >
+                      <Sparkles className="h-4 w-4 text-[#004AAD]" />
+                      <span>Experience</span>
+                    </button>
+                    <button
                       onClick={() => {
                         setIsOpen(false);
                         redirectToSSO(location.pathname);
@@ -1590,6 +1646,12 @@ export default function Navbar() {
           )}
         </div>
       )}
+
+      {/* Full-screen Intro Animation when user clicks Experience */}
+      <ExperienceIntro
+        isActive={isExperienceIntroActive}
+        onComplete={handleExperienceIntroComplete}
+      />
     </>
   );
 }
