@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext } from 'react';
+import React, { useEffect, useState, useContext, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Shield, RefreshCw, AlertCircle, ArrowLeft } from 'lucide-react';
@@ -12,17 +12,24 @@ export default function OAuthCallback() {
   
   const [status, setStatus] = useState('initializing'); // initializing, exchanging, profile, success, error
   const [errorMessage, setErrorMessage] = useState('');
+  const codeExchangeInProgress = useRef(false);
 
   useEffect(() => {
-    const exchangeCode = async () => {
-      const code = searchParams.get('code');
-      const state = searchParams.get('state');
+    const code = searchParams.get('code');
 
-      if (!code) {
-        setStatus('error');
-        setErrorMessage('Authorization code is missing from the callback URL.');
-        return;
-      }
+    if (!code || !code.trim()) {
+      setStatus('error');
+      setErrorMessage('Authorization code is missing from the callback URL.');
+      return;
+    }
+
+    if (codeExchangeInProgress.current) {
+      return;
+    }
+    codeExchangeInProgress.current = true;
+    window.history.replaceState({}, document.title, window.location.pathname);
+
+    const exchangeCode = async () => {
 
       try {
         // Step 1: Exchange Auth Code for JWT Token

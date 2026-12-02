@@ -35,7 +35,7 @@ function AppContent() {
     const code = params.get('code');
     const state = params.get('state');
 
-    if (code && !codeExchangeInProgress.current) {
+    if (code && code.trim() && !codeExchangeInProgress.current) {
       codeExchangeInProgress.current = true;
       
       // Clean the query parameters from URL immediately to prevent subsequent/race trigger runs

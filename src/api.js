@@ -53,7 +53,10 @@ api.interceptors.request.use(
     const isPublicEndpoint =
       url.startsWith('/api/contact') ||
       url.startsWith('/api/contacts') ||
-      url.startsWith('/api/newsletter');
+      url.startsWith('/api/newsletter') ||
+      url.startsWith('/api/oauth/token') ||
+      url.startsWith('/api/auth/login') ||
+      url.startsWith('/api/auth/register');
 
     const token = localStorage.getItem('beta_token');
     const isMock =
