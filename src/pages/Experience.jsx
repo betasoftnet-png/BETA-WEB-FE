@@ -362,29 +362,30 @@ export default function Experience() {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.3 }}
-          className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md mx-auto"
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto"
         >
           <button
+            type="button"
             onClick={handleStartSignIn}
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#004AAD] hover:bg-[#003882] text-white text-sm font-bold transition duration-300 shadow-lg shadow-blue-900/20 flex items-center justify-center space-x-2 cursor-pointer border-none"
+            className="group w-full sm:w-auto h-11 px-6 rounded-xl bg-[#004AAD] hover:bg-[#003882] active:bg-[#002D7A] border border-transparent text-white text-sm font-semibold tracking-tight whitespace-nowrap transition-colors duration-200 shadow-xs hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/40 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5 cursor-pointer"
           >
-            <LogIn className="h-4 w-4" />
+            <LogIn className="h-4 w-4 shrink-0 text-blue-100" strokeWidth={2} />
             <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 shrink-0 text-blue-100 group-hover:text-white transition-colors duration-200" strokeWidth={2} />
           </button>
 
           <a
             href="#steps-guide"
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-bold transition duration-300 shadow-sm flex items-center justify-center space-x-2"
+            className="group w-full sm:w-auto h-11 px-6 rounded-xl bg-white hover:bg-[#F5F9FF] active:bg-[#EBF3FE] border border-[#004AAD]/25 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-sm font-semibold tracking-tight whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
           >
             <span>View Step-by-Step Guide</span>
-            <ChevronDown className="h-4 w-4 text-slate-400" />
+            <ChevronDown className="h-4 w-4 shrink-0 text-[#004AAD]/70 group-hover:text-[#004AAD] transition-colors duration-200" strokeWidth={2} />
           </a>
         </motion.div>
 
         {/* Key Feature Badges */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto text-left">
           {[
             { icon: Shield, title: 'Zero Trust Security', desc: 'SHA-256 encrypted SSO' },
             { icon: Zap, title: '1-Click Access', desc: 'Unified single credentials' },
@@ -393,15 +394,17 @@ export default function Experience() {
           ].map((feature, i) => (
             <div
               key={i}
-              className="p-3.5 sm:p-4 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs flex items-center space-x-3"
+              className="group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_4px_16px_-4px_rgba(0,74,173,0.08)] transition-all duration-200 flex flex-col items-start"
             >
-              <div className="h-10 w-10 rounded-xl bg-blue-50 text-[#004AAD] flex items-center justify-center shrink-0">
-                <feature.icon className="h-5 w-5" />
+              <div className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EFFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200">
+                <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
               </div>
-              <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-slate-900 truncate">{feature.title}</p>
-                <p className="text-[11px] text-slate-500 truncate">{feature.desc}</p>
-              </div>
+              <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
+                {feature.title}
+              </h3>
+              <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
+                {feature.desc}
+              </p>
             </div>
           ))}
         </div>
