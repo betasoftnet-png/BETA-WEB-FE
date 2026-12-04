@@ -40,9 +40,23 @@ export default function Experience() {
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
 
+  const [accountType, setAccountType] = useState('private'); // 'private' | 'child' | 'business'
+  const [businessSubType, setBusinessSubType] = useState('primary'); // 'primary' | 'secondary'
+  const [businessEntityType, setBusinessEntityType] = useState('sole'); // 'sole' | 'organization'
   const [activeStep, setActiveStep] = useState(1);
-  const [showPreviewPassword, setShowPreviewPassword] = useState(false);
+  const [showCreatePassword, setShowCreatePassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
+
+  const handleSelectAccountType = (type) => {
+    setAccountType(type);
+    setActiveStep(1);
+  };
+
+  const handleSelectBusinessSubType = (subType) => {
+    setBusinessSubType(subType);
+    setActiveStep(1);
+  };
 
   const heroHeadingWords = [
     { text: 'Master', accent: false },
@@ -405,124 +419,599 @@ export default function Experience() {
     }
   ];
 
-  const steps = [
+  const accountTypes = [
     {
-      id: 1,
-      number: '01',
-      title: 'Initiate Sign In',
-      shortTitle: 'Click Sign In',
-      subtitle: 'Locate the Sign In action in the top right navigation header.',
-      icon: LogIn,
-      tag: 'STEP 1 OF 4',
-      description:
-        'Locate and click the Sign In button in the top right navigation bar to enter the B2Auth Gateway.',
-      highlights: [
-        {
-          icon: Globe,
-          title: 'Universal Navigation',
-          desc: 'Accessible from desktop, tablet, and mobile navigation menus.'
-        },
-        {
-          icon: RefreshCw,
-          title: 'Return-Path Preservation',
-          desc: 'Returns you to your active BETA page automatically after sign-in.'
-        },
-        {
-          icon: Lock,
-          title: 'Encrypted Transport',
-          desc: 'Uses TLS 1.3 encrypted transport from the very first click.'
-        }
-      ],
-      visualType: 'step1'
+      id: 'private',
+      name: 'Private Account',
+      desc: 'For personal use.',
+      icon: User
     },
     {
-      id: 2,
-      number: '02',
-      title: 'Enter Your Credentials',
-      shortTitle: 'Enter Credentials',
-      subtitle: 'Provide your registered corporate or personal email and password.',
-      icon: KeyRound,
-      tag: 'STEP 2 OF 4',
-      description:
-        'Provide your registered corporate or personal email and password.',
-      highlights: [
-        {
-          icon: Shield,
-          title: 'Secure & Unified Access',
-          desc: 'Use your registered email to access all BETA services.'
-        },
-        {
-          icon: Lock,
-          title: 'High Security',
-          desc: 'Your credentials are encrypted and protected.'
-        },
-        {
-          icon: Zap,
-          title: 'Seamless Experience',
-          desc: 'One account for multiple products and portals.'
-        }
-      ],
-      visualType: 'step2'
+      id: 'child',
+      name: 'Child Account',
+      desc: 'For children with parental verification.',
+      icon: Users
     },
     {
-      id: 3,
-      number: '03',
-      title: 'MFA Verification',
-      shortTitle: 'MFA Verification',
-      subtitle: 'Verify your identity via multi-factor authentication if enabled.',
-      icon: Shield,
-      tag: 'STEP 3 OF 4',
-      description:
-        'Complete the secondary verification prompt using your one-time passcode (OTP) or trusted authenticator.',
-      highlights: [
-        {
-          icon: Shield,
-          title: 'Multi-Layer Protection',
-          desc: 'Guards your candidate profile and company records against unauthorized access.'
-        },
-        {
-          icon: Lock,
-          title: 'Cryptographic Verification',
-          desc: 'Instant cryptographic signature exchange verifies device trustworthiness.'
-        },
-        {
-          icon: Smartphone,
-          title: 'Trusted Device Option',
-          desc: 'Optional trusted device recognition for seamless everyday logins.'
-        }
-      ],
-      visualType: 'step3'
-    },
-    {
-      id: 4,
-      number: '04',
-      title: 'Access Account',
-      shortTitle: 'Access Account',
-      subtitle: 'Automatic callback and personalized dashboard landing.',
-      icon: CheckCircle2,
-      tag: 'STEP 4 OF 4',
-      description:
-        'Once validated, BETA automatically unlocks your candidate portal, interview tracker, and workspaces.',
-      highlights: [
-        {
-          icon: UserCheck,
-          title: 'Live Candidate Tracking',
-          desc: 'Immediate display of your active job applications, rounds, and assessment links.'
-        },
-        {
-          icon: Layers,
-          title: 'Unified Workspace Access',
-          desc: 'Direct access to BNXMail, B2Auth Security, and employee/candidate workspaces.'
-        },
-        {
-          icon: CheckCircle2,
-          title: 'Controlled Session Exit',
-          desc: 'Account profile dropdown enables seamless 1-click logout at any time.'
-        }
-      ],
-      visualType: 'step4'
+      id: 'business',
+      name: 'Business Account',
+      desc: 'For business owners and business users.',
+      icon: Building
     }
   ];
+
+  const businessSubTypes = [
+    {
+      id: 'primary',
+      name: 'Primary Account',
+      desc: 'Set up the main business account and organization profile.',
+      icon: Building
+    },
+    {
+      id: 'secondary',
+      name: 'Secondary Account',
+      desc: 'Join an existing business account using your Business ID.',
+      icon: Briefcase
+    }
+  ];
+
+  const getRegistrationSteps = () => {
+    if (accountType === 'private') {
+      return [
+        {
+          id: 1,
+          number: '01',
+          title: 'Personal Details',
+          shortTitle: 'Personal Details',
+          description:
+            'Provide your required personal information to set up your individual BETA identity profile.',
+          highlights: [
+            {
+              icon: User,
+              title: 'Accurate Identity Information',
+              desc: 'Enter your legal first name, last name, and date of birth as required during sign-up.'
+            },
+            {
+              icon: Shield,
+              title: 'Protected Profile Storage',
+              desc: 'Personal details are encrypted and never shared outside authorized BETA services.'
+            },
+            {
+              icon: CheckCircle2,
+              title: 'Unified Account Readiness',
+              desc: 'Your profile carries across BETA Careers, assessments, and BNXmail.'
+            }
+          ],
+          visualType: 'personal_details',
+          previewMeta: {
+            heading: 'Personal Details',
+            subtitle: 'Enter your personal information to get started.',
+            firstName: 'e.g., Aarav',
+            lastName: 'e.g., Sharma',
+            dob: 'DD / MM / YYYY'
+          }
+        },
+        {
+          id: 2,
+          number: '02',
+          title: 'Choose Your Email Address',
+          shortTitle: 'Choose Email',
+          description:
+            'Select your preferred @bnxmail.com email address to serve as your unified sign-in identifier.',
+          highlights: [
+            {
+              icon: Mail,
+              title: 'Preferred BNXmail Handle',
+              desc: 'Choose a clean, memorable username paired with the @bnxmail.com domain.'
+            },
+            {
+              icon: RefreshCw,
+              title: 'Real-Time Availability Check',
+              desc: 'The registration screen checks availability immediately before reserving your address.'
+            },
+            {
+              icon: Globe,
+              title: 'Single Sign-On Identifier',
+              desc: 'Use this email address to sign in across all BETA workspaces and portals.'
+            }
+          ],
+          visualType: 'choose_email',
+          previewMeta: {
+            heading: 'Choose Your Email Address',
+            subtitle: 'Select your preferred BNXmail username.',
+            username: 'e.g., aarav.sharma',
+            domain: '@bnxmail.com'
+          }
+        },
+        {
+          id: 3,
+          number: '03',
+          title: 'Mobile Number Verification',
+          shortTitle: 'Mobile Verification',
+          description:
+            'Verify your active mobile number using a one-time SMS verification code to secure your account.',
+          highlights: [
+            {
+              icon: Smartphone,
+              title: 'Active Mobile Number',
+              desc: 'Enter a valid mobile number capable of receiving one-time verification messages.'
+            },
+            {
+              icon: KeyRound,
+              title: 'One-Time Verification Code',
+              desc: 'Enter the 6-digit code sent to your mobile device to confirm ownership.'
+            },
+            {
+              icon: Shield,
+              title: 'Account Recovery Safeguard',
+              desc: 'Verified mobile numbers help protect password resets and sign-in alerts.'
+            }
+          ],
+          visualType: 'mobile_verification',
+          previewMeta: {
+            heading: 'Mobile Number Verification',
+            subtitle: 'Verify your phone number with a 6-digit code.',
+            phone: 'e.g., +91 98765 43210'
+          }
+        },
+        {
+          id: 4,
+          number: '04',
+          title: 'Create Password',
+          shortTitle: 'Create Password',
+          description:
+            'Create and confirm a strong password to finalize your Private Account registration.',
+          highlights: [
+            {
+              icon: Lock,
+              title: 'Strong Password Criteria',
+              desc: 'Combine uppercase and lowercase letters, numbers, and special characters.'
+            },
+            {
+              icon: CheckCircle2,
+              title: 'Password Confirmation',
+              desc: 'Re-enter your password accurately to prevent typos before completing setup.'
+            },
+            {
+              icon: Shield,
+              title: 'Encrypted Credential Handling',
+              desc: 'Passwords are hashed and transmitted exclusively over TLS-encrypted channels.'
+            }
+          ],
+          visualType: 'create_password',
+          previewMeta: {
+            heading: 'Create Password',
+            subtitle: 'Set a secure password for your BETA account.',
+            ctaLabel: 'Create Private Account'
+          }
+        }
+      ];
+    }
+
+    if (accountType === 'child') {
+      return [
+        {
+          id: 1,
+          number: '01',
+          title: 'Child Details',
+          shortTitle: 'Child Details',
+          description:
+            'Provide the required child profile information before initiating parental verification.',
+          highlights: [
+            {
+              icon: User,
+              title: 'Child Identity Details',
+              desc: 'Enter the child’s first name, last name, and date of birth accurately.'
+            },
+            {
+              icon: Users,
+              title: 'Supervised Account Structure',
+              desc: 'Child accounts are linked with a verified parent BNXmail account for safety.'
+            },
+            {
+              icon: Shield,
+              title: 'Age-Appropriate Protection',
+              desc: 'Ensures appropriate security safeguards from the first step of registration.'
+            }
+          ],
+          visualType: 'personal_details',
+          previewMeta: {
+            heading: 'Child Details',
+            subtitle: 'Enter the child’s basic profile information.',
+            firstName: 'e.g., Maya',
+            lastName: 'e.g., Nair',
+            dob: 'DD / MM / YYYY'
+          }
+        },
+        {
+          id: 2,
+          number: '02',
+          title: 'Parent Verification',
+          shortTitle: 'Parent Verification',
+          description:
+            'Enter the parent’s BNXmail email address and verify the code sent to their inbox. Parental verification is required before continuing.',
+          highlights: [
+            {
+              icon: Mail,
+              title: 'Parent BNXmail Address',
+              desc: 'Provide an active parent @bnxmail.com email address to receive approval.'
+            },
+            {
+              icon: KeyRound,
+              title: 'Verification Code via Parent BNXmail',
+              desc: 'A one-time verification code is sent directly to the parent’s BNXmail account.'
+            },
+            {
+              icon: Shield,
+              title: 'Mandatory Before Continuing',
+              desc: 'Registration cannot proceed to email or password setup until parental verification is confirmed.'
+            }
+          ],
+          visualType: 'parent_verification'
+        },
+        {
+          id: 3,
+          number: '03',
+          title: 'Choose Your Email Address',
+          shortTitle: 'Choose Email',
+          description:
+            'Select the child’s @bnxmail.com email address once parental verification has been completed.',
+          highlights: [
+            {
+              icon: Mail,
+              title: 'Dedicated Child BNXmail Address',
+              desc: 'Choose an appropriate username paired with the @bnxmail.com domain.'
+            },
+            {
+              icon: RefreshCw,
+              title: 'Instant Availability Check',
+              desc: 'Confirms the chosen child email handle is unique and ready to register.'
+            },
+            {
+              icon: Shield,
+              title: 'Parent-Approved Address',
+              desc: 'Operates with supervised boundaries linked to the verifying parent account.'
+            }
+          ],
+          visualType: 'choose_email',
+          previewMeta: {
+            heading: 'Choose Child Email Address',
+            subtitle: 'Select the child’s @bnxmail.com address.',
+            username: 'e.g., maya.nair',
+            domain: '@bnxmail.com'
+          }
+        },
+        {
+          id: 4,
+          number: '04',
+          title: 'Mobile Number Verification',
+          shortTitle: 'Mobile Verification',
+          description:
+            'Complete the required mobile number verification by confirming the SMS verification code.',
+          highlights: [
+            {
+              icon: Smartphone,
+              title: 'Mobile Contact Verification',
+              desc: 'Enter the mobile number used for verification and account security alerts.'
+            },
+            {
+              icon: KeyRound,
+              title: '6-Digit SMS Code',
+              desc: 'Input the verification code received via SMS to validate the mobile number.'
+            },
+            {
+              icon: Shield,
+              title: 'Recovery Protection',
+              desc: 'Adds a trusted verification factor for future sign-in and recovery.'
+            }
+          ],
+          visualType: 'mobile_verification',
+          previewMeta: {
+            heading: 'Mobile Number Verification',
+            subtitle: 'Complete the required mobile verification step.',
+            phone: 'e.g., +91 98765 43210'
+          }
+        },
+        {
+          id: 5,
+          number: '05',
+          title: 'Create Password',
+          shortTitle: 'Create Password',
+          description:
+            'Create and confirm a strong password to finish setting up the Child Account.',
+          highlights: [
+            {
+              icon: Lock,
+              title: 'Unique, Strong Password',
+              desc: 'Use a secure combination of letters, numbers, and symbols not used elsewhere.'
+            },
+            {
+              icon: CheckCircle2,
+              title: 'Confirm Password Match',
+              desc: 'Verify both password entries match before finalizing account creation.'
+            },
+            {
+              icon: Shield,
+              title: 'Safe Sign-In Readiness',
+              desc: 'The child account is ready for supervised BNXmail and BETA access.'
+            }
+          ],
+          visualType: 'create_password',
+          previewMeta: {
+            heading: 'Create Child Password',
+            subtitle: 'Create and confirm the child account password.',
+            ctaLabel: 'Create Child Account'
+          }
+        }
+      ];
+    }
+
+    if (accountType === 'business' && businessSubType === 'secondary') {
+      return [
+        {
+          id: 1,
+          number: '01',
+          title: 'Personal Name',
+          shortTitle: 'Personal Name',
+          description:
+            'Enter your personal name to identify yourself as a secondary user joining an existing business account.',
+          highlights: [
+            {
+              icon: User,
+              title: 'User Identity',
+              desc: 'Enter your full personal name as it should appear inside your organization workspace.'
+            },
+            {
+              icon: Users,
+              title: 'Team Member Onboarding',
+              desc: 'Designed for employees and team users joining a pre-established business account.'
+            },
+            {
+              icon: Shield,
+              title: 'Streamlined Setup',
+              desc: 'Requires only your personal name and verified business credentials to proceed.'
+            }
+          ],
+          visualType: 'secondary_name'
+        },
+        {
+          id: 2,
+          number: '02',
+          title: 'Business Details',
+          shortTitle: 'Business Details',
+          description:
+            'Enter the Business Name and Business ID of the existing organization you are joining.',
+          highlights: [
+            {
+              icon: Building,
+              title: 'Business Name',
+              desc: 'Enter the exact registered business name created by your primary account holder.'
+            },
+            {
+              icon: KeyRound,
+              title: 'Business ID Verification',
+              desc: 'Provide the unique Business ID shared by your organization administrator to link your account.'
+            },
+            {
+              icon: CheckCircle2,
+              title: 'Workspace Association',
+              desc: 'Connects your secondary account directly to the authorized corporate workspace.'
+            }
+          ],
+          visualType: 'secondary_business'
+        }
+      ];
+    }
+
+    // Business -> Primary Account (6 steps)
+    return [
+      {
+        id: 1,
+        number: '01',
+        title: 'Choose Business Type',
+        shortTitle: 'Business Type',
+        description:
+          'Select whether you are registering as a Sole Proprietorship or an Organization before completing verification.',
+        highlights: [
+          {
+            icon: User,
+            title: 'Sole Proprietorship',
+            desc: 'Designed for individual business owners and independent practitioners.'
+          },
+          {
+            icon: Building,
+            title: 'Organization',
+            desc: 'Built for registered companies, teams, and multi-user corporate workspaces.'
+          },
+          {
+            icon: Zap,
+            title: 'Tailored Verification Path',
+            desc: 'Step 2 automatically adapts to match the business type you select here.'
+          }
+        ],
+        visualType: 'business_type'
+      },
+      {
+        id: 2,
+        number: '02',
+        title: 'Business Verification',
+        shortTitle: 'Business Verification',
+        description:
+          businessEntityType === 'sole'
+            ? 'Complete verification for your Sole Proprietorship using your business profile and domain setup.'
+            : 'Complete verification for your Organization using your company profile and corporate domain setup.',
+        highlights:
+          businessEntityType === 'sole'
+            ? [
+                {
+                  icon: Briefcase,
+                  title: 'Sole Proprietorship Profile',
+                  desc: 'Confirm your business name and primary owner identity details.'
+                },
+                {
+                  icon: Globe,
+                  title: 'Domain & DNS Verification',
+                  desc: 'Validate your business domain routing (MX, SPF, and DKIM) during business onboarding.'
+                },
+                {
+                  icon: Shield,
+                  title: 'Primary Owner Control',
+                  desc: 'Establishes your primary account with full control over your business workspace.'
+                }
+              ]
+            : [
+                {
+                  icon: Building,
+                  title: 'Organization Profile',
+                  desc: 'Confirm your organization name and primary administrator contact details.'
+                },
+                {
+                  icon: Globe,
+                  title: 'Corporate Domain & DNS Onboarding',
+                  desc: 'Validate your organization domain records (MX, SPF, and DKIM) for business email delivery.'
+                },
+                {
+                  icon: KeyRound,
+                  title: 'Business ID Provisioning',
+                  desc: 'Verified organizations receive a Business ID so secondary users can join the workspace.'
+                }
+              ],
+        visualType: 'business_verification'
+      },
+      {
+        id: 3,
+        number: '03',
+        title: 'Personal Details',
+        shortTitle: 'Personal Details',
+        description:
+          'Provide the required personal details of the primary business account holder.',
+        highlights: [
+          {
+            icon: User,
+            title: 'Primary Account Holder',
+            desc: 'Enter the first name, last name, and date of birth of the authorized owner or admin.'
+          },
+          {
+            icon: Shield,
+            title: 'Administrative Accountability',
+            desc: 'Links verified personal identity with primary business account privileges.'
+          },
+          {
+            icon: CheckCircle2,
+            title: 'Protected Identity Records',
+            desc: 'Stored securely under BETA enterprise privacy and encryption controls.'
+          }
+        ],
+        visualType: 'personal_details',
+        previewMeta: {
+          heading: 'Primary Holder Details',
+          subtitle: 'Enter the personal details of the primary account holder.',
+          firstName: 'e.g., Rohan',
+          lastName: 'e.g., Kapoor',
+          dob: 'DD / MM / YYYY'
+        }
+      },
+      {
+        id: 4,
+        number: '04',
+        title: 'Choose Your Email Address',
+        shortTitle: 'Choose Email',
+        description:
+          'Choose the required business email address for your primary corporate account.',
+        highlights: [
+          {
+            icon: Mail,
+            title: 'Primary Business Email',
+            desc: 'Select the official email address for your primary business login and admin alerts.'
+          },
+          {
+            icon: Globe,
+            title: 'Domain-Aligned Identity',
+            desc: 'Pairs cleanly with your verified corporate domain or @bnxmail.com address.'
+          },
+          {
+            icon: RefreshCw,
+            title: 'Availability Validation',
+            desc: 'Ensures the chosen business email handle is unique across the platform.'
+          }
+        ],
+        visualType: 'choose_email',
+        previewMeta: {
+          heading: 'Choose Business Email',
+          subtitle: 'Select the primary business email address.',
+          username: 'e.g., admin',
+          domain: businessEntityType === 'organization' ? '@acme-enterprises.com' : '@bnxmail.com'
+        }
+      },
+      {
+        id: 5,
+        number: '05',
+        title: 'Mobile Number Verification',
+        shortTitle: 'Mobile Verification',
+        description:
+          'Complete mobile number verification for the primary account holder using a one-time code.',
+        highlights: [
+          {
+            icon: Smartphone,
+            title: 'Primary Holder Mobile',
+            desc: 'Register an active mobile number for verification and administrative security alerts.'
+          },
+          {
+            icon: KeyRound,
+            title: '6-Digit Verification Code',
+            desc: 'Enter the SMS verification code to validate the mobile contact.'
+          },
+          {
+            icon: Shield,
+            title: 'High-Trust Recovery',
+            desc: 'Protects business account recovery and sensitive administrative actions.'
+          }
+        ],
+        visualType: 'mobile_verification',
+        previewMeta: {
+          heading: 'Mobile Number Verification',
+          subtitle: 'Verify the primary holder’s mobile number.',
+          phone: 'e.g., +91 98765 43210'
+        }
+      },
+      {
+        id: 6,
+        number: '06',
+        title: 'Create Password',
+        shortTitle: 'Create Password',
+        description:
+          'Create and confirm a strong password to finalize your Primary Business Account setup.',
+        highlights: [
+          {
+            icon: Lock,
+            title: 'Enterprise-Strength Password',
+            desc: 'Use a unique, high-entropy password with mixed characters, digits, and symbols.'
+          },
+          {
+            icon: CheckCircle2,
+            title: 'Password Confirmation',
+            desc: 'Confirm the password entry matches before completing primary registration.'
+          },
+          {
+            icon: Shield,
+            title: 'Workspace Activation',
+            desc: 'Unlocks your primary business dashboard, domain tools, and user provisioning.'
+          }
+        ],
+        visualType: 'create_password',
+        previewMeta: {
+          heading: 'Create Business Password',
+          subtitle: 'Create and confirm your primary business password.',
+          ctaLabel: 'Create Primary Business Account'
+        }
+      }
+    ];
+  };
+
+  const registrationSteps = getRegistrationSteps();
+  const currentStep = registrationSteps.find((s) => s.id === activeStep) || registrationSteps[0];
+  const nextRegistrationStep = registrationSteps.find((s) => s.id === currentStep.id + 1);
+  const totalSteps = registrationSteps.length;
 
   const faqs = [
     {
@@ -791,73 +1280,196 @@ export default function Experience() {
         </motion.div>
       </section>
 
-      {/* Main Step-by-Step Login Guide */}
+      {/* Account Creation Guide */}
       <section id="steps-guide" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-            How Sign In Works in <span className="text-[#004AAD]">4 Simple Steps</span>
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] tracking-tight">
+            How to Create Your <span className="text-[#0052CC]">BETA Account</span>
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600">
-            Select any step below to explore instructions, visual preview cards, and safety recommendations.
+          <p className="walkthrough-body-text mt-3 text-sm sm:text-base">
+            Choose your account type and follow our step-by-step guide to create your BETA account.
           </p>
         </div>
 
-        {/* Step Progress Navigation */}
-        <div role="navigation" aria-label="Authentication walkthrough steps" className="max-w-5xl mx-auto mb-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:items-center lg:justify-center gap-3 lg:gap-0">
-            {steps.map((s, idx) => {
-              const isCurrent = activeStep === s.id;
-              const isCompleted = activeStep > s.id;
+        {/* Account Type Selection */}
+        <div className="max-w-5xl mx-auto mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {accountTypes.map((type) => {
+              const TypeIcon = type.icon;
+              const isSelected = accountType === type.id;
               return (
-                <React.Fragment key={s.id}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveStep(s.id)}
-                    aria-current={isCurrent ? 'step' : undefined}
-                    className="group inline-flex items-center gap-2.5 text-left rounded-xl px-2 py-1.5 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/35 shrink-0"
-                  >
-                    <span
-                      className={`h-8 w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors duration-200 ${
-                        isCurrent
-                          ? 'bg-[#0052CC] text-white shadow-xs'
-                          : isCompleted
-                            ? 'bg-[#EAF2FF] text-[#0052CC]'
-                            : 'bg-[#E9EEF5] text-[#64748B] group-hover:bg-slate-200'
-                      }`}
-                    >
-                      {s.number}
-                    </span>
-                    <span
-                      className={`text-[13px] sm:text-sm whitespace-nowrap transition-colors duration-200 ${
-                        isCurrent
-                          ? 'font-bold text-[#0F172A]'
-                          : isCompleted
-                            ? 'font-semibold text-[#0F172A]'
-                            : 'font-medium text-[#64748B] group-hover:text-[#0F172A]'
-                      }`}
-                    >
-                      {s.shortTitle}
-                    </span>
-                    {isCompleted && (
-                      <Check className="h-4 w-4 text-[#0052CC] shrink-0" strokeWidth={2.5} />
-                    )}
-                  </button>
-
-                  {idx < steps.length - 1 && (
+                <motion.button
+                  key={type.id}
+                  type="button"
+                  onClick={() => handleSelectAccountType(type.id)}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                  aria-pressed={isSelected}
+                  className={`relative text-left p-5 rounded-[16px] border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/35 ${
+                    isSelected
+                      ? 'bg-[#F5F8FC] border-[#0052CC] ring-2 ring-[#0052CC]/15 shadow-[0_8px_24px_-12px_rgba(0,82,204,0.22)]'
+                      : 'bg-white border-[#DCE5F2] hover:border-[#0052CC]/40 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.05)]'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
                     <div
-                      aria-hidden="true"
-                      className={`hidden lg:block w-10 xl:w-14 h-px mx-2.5 transition-colors duration-200 ${
-                        activeStep > s.id ? 'bg-[#0052CC]/35' : 'bg-[#DCE5F2]'
+                      className={`h-11 w-11 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                        isSelected
+                          ? 'bg-[#0052CC] text-white'
+                          : 'bg-[#EAF2FF] text-[#0052CC]'
                       }`}
-                    />
-                  )}
-                </React.Fragment>
+                    >
+                      <TypeIcon className="h-5 w-5" strokeWidth={1.9} />
+                    </div>
+
+                    <span
+                      className={`h-6 w-6 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                        isSelected
+                          ? 'bg-[#0052CC] text-white'
+                          : 'border border-[#DCE5F2] bg-white'
+                      }`}
+                    >
+                      {isSelected && <Check className="h-3.5 w-3.5" strokeWidth={2.5} />}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-base font-bold text-[#0F172A] tracking-tight">
+                    {type.name}
+                  </h3>
+                  <p className="mt-1 text-[13px] text-slate-500 leading-relaxed">
+                    {type.desc}
+                  </p>
+                </motion.button>
               );
             })}
           </div>
+
+          {/* Business Sub-Type Selection */}
+          <AnimatePresence initial={false}>
+            {accountType === 'business' && (
+              <motion.div
+                key="business-subtype-selector"
+                initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-4 rounded-[16px] bg-white border border-[#DCE5F2] p-4 sm:p-5 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.06)]"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3.5">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#0052CC]">
+                      Business Account Path
+                    </span>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Select whether you are creating a Primary Account or joining with a Secondary Account.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {businessSubTypes.map((sub) => {
+                    const SubIcon = sub.icon;
+                    const isSubSelected = businessSubType === sub.id;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => handleSelectBusinessSubType(sub.id)}
+                        aria-pressed={isSubSelected}
+                        className={`text-left p-4 rounded-[12px] border transition-all duration-200 cursor-pointer flex items-start gap-3.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/35 ${
+                          isSubSelected
+                            ? 'bg-[#F5F8FC] border-[#0052CC] ring-1 ring-[#0052CC]/20'
+                            : 'bg-[#F8FAFC] border-[#DCE5F2] hover:border-[#0052CC]/40 hover:bg-white'
+                        }`}
+                      >
+                        <div
+                          className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-200 ${
+                            isSubSelected
+                              ? 'bg-[#0052CC] text-white'
+                              : 'bg-[#EAF2FF] text-[#0052CC]'
+                          }`}
+                        >
+                          <SubIcon className="h-4 w-4" strokeWidth={1.9} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-[#0F172A]">
+                              {sub.name}
+                            </span>
+                            {isSubSelected && (
+                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0052CC]">
+                                <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+                                <span>Selected</span>
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-0.5 text-xs text-slate-500 leading-relaxed">
+                            {sub.desc}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
-        {/* Main Content Container */}
+        {/* Dynamic Horizontal Step Progress Navigation */}
+        <div role="navigation" aria-label="Account creation walkthrough steps" className="max-w-5xl mx-auto mb-8">
+          <div className="bg-white/90 border border-[#DCE5F2] rounded-[16px] px-4 py-3.5 sm:px-6 sm:py-4 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:items-center lg:justify-between gap-3 lg:gap-0">
+              {registrationSteps.map((s, idx) => {
+                const isCurrent = currentStep.id === s.id;
+                const isCompleted = currentStep.id > s.id;
+                return (
+                  <React.Fragment key={`${accountType}-${businessSubType}-${s.id}`}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveStep(s.id)}
+                      aria-current={isCurrent ? 'step' : undefined}
+                      className="group inline-flex items-center gap-2 text-left rounded-xl px-1.5 py-1 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/35 shrink-0"
+                    >
+                      <span
+                        className={`h-7 w-7 sm:h-8 sm:w-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors duration-200 ${
+                          isCurrent
+                            ? 'bg-[#0052CC] text-white shadow-xs'
+                            : isCompleted
+                              ? 'bg-[#EAF2FF] text-[#0052CC]'
+                              : 'bg-[#E9EEF5] text-[#64748B] group-hover:bg-slate-200'
+                        }`}
+                      >
+                        {isCompleted ? <Check className="h-3.5 w-3.5" strokeWidth={2.5} /> : s.number}
+                      </span>
+                      <span
+                        className={`text-xs xl:text-[13px] whitespace-nowrap transition-colors duration-200 ${
+                          isCurrent
+                            ? 'font-bold text-[#0F172A]'
+                            : isCompleted
+                              ? 'font-semibold text-[#0F172A]'
+                              : 'font-medium text-[#64748B] group-hover:text-[#0F172A]'
+                        }`}
+                      >
+                        {s.shortTitle}
+                      </span>
+                    </button>
+
+                    {idx < registrationSteps.length - 1 && (
+                      <div
+                        aria-hidden="true"
+                        className={`hidden lg:block flex-1 min-w-[12px] h-px mx-2 transition-colors duration-200 ${
+                          currentStep.id > s.id ? 'bg-[#0052CC]/45' : 'bg-[#DCE5F2]'
+                        }`}
+                      />
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Main Walkthrough Content Container */}
         <div className="max-w-5xl mx-auto rounded-[20px] bg-white border border-[#DCE5F2] shadow-[0_12px_40px_-14px_rgba(0,82,204,0.10),0_4px_16px_-4px_rgba(15,23,42,0.04)] relative overflow-hidden">
           {/* Top-right curved light-blue decorative shape */}
           <svg
@@ -866,15 +1478,8 @@ export default function Experience() {
             fill="none"
             className="pointer-events-none absolute top-0 right-0 w-44 sm:w-56 h-auto"
           >
-            <path
-              d="M78 0C106 58 148 92 260 112V0H78Z"
-              fill="#EAF2FF"
-            />
-            <path
-              d="M142 0C165 44 198 76 260 88V0H142Z"
-              fill="#D6E6FD"
-              fillOpacity="0.65"
-            />
+            <path d="M78 0C106 58 148 92 260 112V0H78Z" fill="#EAF2FF" />
+            <path d="M142 0C165 44 198 76 260 88V0H142Z" fill="#D6E6FD" fillOpacity="0.65" />
           </svg>
 
           {/* Bottom-left curved light-blue decorative shape */}
@@ -884,327 +1489,664 @@ export default function Experience() {
             fill="none"
             className="pointer-events-none absolute bottom-0 left-0 w-56 sm:w-72 h-auto"
           >
-            <path
-              d="M0 44C74 44 138 78 214 150H0V44Z"
-              fill="#D9E8FE"
-              fillOpacity="0.7"
-            />
-            <path
-              d="M0 78C86 78 168 106 290 150H0V78Z"
-              fill="#EAF2FF"
-            />
+            <path d="M0 44C74 44 138 78 214 150H0V44Z" fill="#D9E8FE" fillOpacity="0.7" />
+            <path d="M0 78C86 78 168 106 290 150H0V78Z" fill="#EAF2FF" />
           </svg>
 
           <div className="relative z-10 p-6 sm:p-10 lg:p-12">
             <AnimatePresence mode="wait">
-              {steps
-                .filter((s) => s.id === activeStep)
-                .map((s) => (
-                  <motion.div
-                    key={s.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2 }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center lg:min-h-[420px]"
-                  >
-                    {/* Left Section: Step Instructions */}
-                    <div className="lg:col-span-6 lg:pr-10 flex flex-col justify-center">
-                      <div>
-                        <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAF2FF] text-[#0052CC] text-[11px] font-bold uppercase tracking-[0.06em]">
-                          {s.tag}
-                        </span>
-                      </div>
+              <motion.div
+                key={`${accountType}-${businessSubType}-${currentStep.id}-${currentStep.visualType === 'business_verification' ? businessEntityType : ''}`}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, x: -10 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center lg:min-h-[430px]"
+              >
+                {/* Left Section: Step Instructions */}
+                <div className="lg:col-span-6 lg:pr-10 flex flex-col justify-center">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EAF2FF] text-[#0052CC] text-[11px] font-bold uppercase tracking-[0.06em]">
+                      STEP {currentStep.id} OF {totalSteps}
+                    </span>
+                    <span className="text-xs font-medium text-slate-500">
+                      {accountType === 'private' && 'Private Account'}
+                      {accountType === 'child' && 'Child Account'}
+                      {accountType === 'business' && (businessSubType === 'primary' ? 'Primary Business Account' : 'Secondary Business Account')}
+                    </span>
+                  </div>
 
-                      <h3 className="mt-4 text-2xl sm:text-[32px] font-bold text-[#0F172A] tracking-tight leading-tight">
-                        {s.title}
-                      </h3>
+                  <h3 className="mt-4 text-2xl sm:text-[30px] font-bold text-[#0F172A] tracking-tight leading-tight">
+                    {currentStep.title}
+                  </h3>
 
-                      <p className="walkthrough-body-text mt-2.5 text-[15px] leading-relaxed">
-                        {s.description}
-                      </p>
+                  <p className="walkthrough-body-text mt-2.5 text-[15px] leading-relaxed">
+                    {currentStep.description}
+                  </p>
 
-                      <div className="mt-7 space-y-5">
-                        {s.highlights.map((item, idx) => {
-                          const HighlightIcon = item.icon;
-                          return (
-                            <div key={idx} className="flex items-start gap-3.5">
-                              <div className="h-10 w-10 rounded-full bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0 mt-0.5">
-                                <HighlightIcon className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                              </div>
-                              <div>
-                                <h4 className="text-[15px] font-semibold text-[#0F172A] leading-snug">
-                                  {item.title}
-                                </h4>
-                                <p className="walkthrough-body-text mt-0.5 text-[13px] leading-relaxed">
-                                  {item.desc}
-                                </p>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Right Section: Clean White Demonstration Card */}
-                    <div className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-[#DCE5F2] flex items-center">
-                      <div className="w-full rounded-[16px] bg-white border border-[#E6EDF7] shadow-[0_10px_35px_-10px_rgba(15,23,42,0.08)] p-6 sm:p-7">
-                        {/* Step 1 Preview */}
-                        {s.visualType === 'step1' && (
-                          <div>
-                            <div className="flex items-start gap-3.5 mb-6">
-                              <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
-                                <LogIn className="h-5 w-5" strokeWidth={1.9} />
-                              </div>
-                              <div>
-                                <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
-                                  Access B2Auth Gateway
-                                </h4>
-                                <p className="walkthrough-body-text mt-0.5 text-[13px]">
-                                  Select Sign In from the top BETA navigation bar.
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="space-y-4">
-                              <div className="p-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between">
-                                <div className="flex items-center gap-2.5">
-                                  <div className="h-7 w-7 rounded-lg bg-[#0052CC] text-white text-xs font-bold flex items-center justify-center">
-                                    B
-                                  </div>
-                                  <span className="text-xs font-semibold text-[#0F172A]">
-                                    BETA Header Navigation
-                                  </span>
-                                </div>
-                                <div className="px-3 py-1.5 rounded-lg bg-[#0052CC] text-white text-xs font-semibold inline-flex items-center gap-1.5">
-                                  <LogIn className="h-3.5 w-3.5" strokeWidth={2} />
-                                  <span>Sign In</span>
-                                </div>
-                              </div>
-
-                              <div className="p-4 rounded-[10px] bg-[#F5F8FC] border border-[#DCE5F2] space-y-1.5">
-                                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0052CC]">
-                                  <Sparkles className="h-3.5 w-3.5" strokeWidth={2} />
-                                  <span>Tip for Visitors</span>
-                                </div>
-                                <p className="walkthrough-body-text text-xs leading-relaxed">
-                                  The Experience button is displayed next to Sign In while logged out. Once authenticated, it transforms into your personal profile avatar.
-                                </p>
-                              </div>
-
-                              <div className="text-center pt-1">
-                                <span className="text-xs font-medium text-[#0052CC]">
-                                  Redirects securely via OAuth 2.0 to B2Auth
-                                </span>
-                              </div>
-                            </div>
+                  <div className="mt-7 space-y-5">
+                    {currentStep.highlights.map((item, idx) => {
+                      const HighlightIcon = item.icon;
+                      return (
+                        <div key={idx} className="flex items-start gap-3.5">
+                          <div className="h-10 w-10 rounded-full bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0 mt-0.5">
+                            <HighlightIcon className="h-[18px] w-[18px]" strokeWidth={1.85} />
                           </div>
-                        )}
-
-                        {/* Step 2 Preview: Credential Verification */}
-                        {s.visualType === 'step2' && (
                           <div>
-                            <div className="flex items-start gap-3.5 mb-6">
-                              <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
-                                <Users className="h-5 w-5" strokeWidth={1.9} />
-                              </div>
-                              <div>
-                                <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
-                                  Verify Your Credentials
-                                </h4>
-                                <p className="walkthrough-body-text mt-0.5 text-[13px]">
-                                  Enter your corporate email and password to continue.
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="space-y-4">
-                              <div>
-                                <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
-                                  Corporate or Candidate Email
-                                </span>
-                                <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center gap-2.5 text-sm">
-                                  <Mail className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
-                                  <span className="truncate text-[#64748B]">e.g., name@bnxmail.com</span>
-                                </div>
-                              </div>
-
-                              <div>
-                                <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
-                                  Password
-                                </span>
-                                <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between gap-2.5 text-sm">
-                                  <div className="flex items-center gap-2.5 min-w-0">
-                                    <Lock className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
-                                    <span className={showPreviewPassword ? 'font-mono text-xs text-[#0F172A]' : 'text-[#64748B]'}>
-                                      {showPreviewPassword ? '••••••••••••' : 'Enter your password'}
-                                    </span>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={() => setShowPreviewPassword((prev) => !prev)}
-                                    aria-label={showPreviewPassword ? 'Hide password preview' : 'Show password preview'}
-                                    className="text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer p-1 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/30"
-                                  >
-                                    {showPreviewPassword ? (
-                                      <EyeOff className="h-4 w-4" strokeWidth={1.8} />
-                                    ) : (
-                                      <Eye className="h-4 w-4" strokeWidth={1.8} />
-                                    )}
-                                  </button>
-                                </div>
-                              </div>
-
-                              <button
-                                type="button"
-                                className="w-full h-11 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] text-white text-sm font-semibold transition-colors duration-200 inline-flex items-center justify-center gap-2 cursor-default mt-1"
-                              >
-                                <span>Verify Credentials</span>
-                                <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                              </button>
-
-                              <div className="text-center pt-1">
-                                <span className="text-xs font-semibold text-[#0052CC] underline underline-offset-2">
-                                  Forgot your password?
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Step 3 Preview: MFA Verification */}
-                        {s.visualType === 'step3' && (
-                          <div>
-                            <div className="flex items-start gap-3.5 mb-6">
-                              <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
-                                <Shield className="h-5 w-5" strokeWidth={1.9} />
-                              </div>
-                              <div>
-                                <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
-                                  Two-Factor Authentication
-                                </h4>
-                                <p className="walkthrough-body-text mt-0.5 text-[13px]">
-                                  Enter your 6-digit verification passcode to continue.
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="space-y-4">
-                              <div className="grid grid-cols-6 gap-2">
-                                {['8', '4', '2', '9', '1', '7'].map((digit, idx) => (
-                                  <div
-                                    key={idx}
-                                    className="h-12 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] text-[#0F172A] font-mono text-base font-bold flex items-center justify-center"
-                                  >
-                                    {digit}
-                                  </div>
-                                ))}
-                              </div>
-
-                              <div className="p-3.5 rounded-[10px] bg-[#F5F8FC] border border-[#DCE5F2] flex items-center justify-center gap-2 text-xs font-medium text-[#0F172A]">
-                                <CheckCircle2 className="h-4 w-4 text-[#0052CC] shrink-0" strokeWidth={2} />
-                                <span>Cryptographic token verified successfully</span>
-                              </div>
-
-                              <div className="text-center pt-1">
-                                <span className="text-xs font-medium text-[#475569]">
-                                  One-time security code expires in 30 seconds
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Step 4 Preview: Account Access */}
-                        {s.visualType === 'step4' && (
-                          <div>
-                            <div className="flex items-center justify-between p-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] mb-4">
-                              <div className="flex items-center gap-3">
-                                <div className="h-10 w-10 rounded-full bg-[#0052CC] text-white text-sm font-bold flex items-center justify-center shrink-0">
-                                  M
-                                </div>
-                                <div>
-                                  <h4 className="text-sm font-bold text-[#0F172A] leading-tight">
-                                    Monica (Candidate)
-                                  </h4>
-                                  <span className="text-xs font-medium text-[#0052CC]">
-                                    Active Session
-                                  </span>
-                                </div>
-                              </div>
-                              <span className="text-[11px] font-semibold bg-[#EAF2FF] text-[#0052CC] px-2.5 py-1 rounded-full">
-                                Authenticated
-                              </span>
-                            </div>
-
-                            <div className="space-y-2.5">
-                              <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
-                                <span className="text-[#475569] font-medium">Application Status</span>
-                                <span className="text-[#0F172A] font-semibold">Round 2 Interview</span>
-                              </div>
-                              <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
-                                <span className="text-[#475569] font-medium">Unread Notifications</span>
-                                <span className="text-[#0052CC] font-semibold">2 Updates</span>
-                              </div>
-                              <div className="px-3.5 py-3 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between text-xs">
-                                <span className="text-[#475569] font-medium">Ecosystem Workspace</span>
-                                <span className="text-[#0F172A] font-semibold">BNXMail Connected</span>
-                              </div>
-                            </div>
-
-                            <p className="walkthrough-body-text mt-4 text-xs text-center">
-                              Logged-in users have personalized navbar access and full application control.
+                            <h4 className="text-[15px] font-semibold text-[#0F172A] leading-snug">
+                              {item.title}
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px] leading-relaxed">
+                              {item.desc}
                             </p>
                           </div>
-                        )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Right Section: Light-Themed Registration Preview */}
+                <div className="lg:col-span-6 lg:pl-10 lg:border-l lg:border-[#DCE5F2] flex items-center">
+                  <div className="w-full rounded-[16px] bg-white border border-[#E6EDF7] shadow-[0_10px_35px_-10px_rgba(15,23,42,0.08)] p-6 sm:p-7">
+                    {/* Preview: Personal / Child Details */}
+                    {currentStep.visualType === 'personal_details' && (
+                      <div>
+                        <div className="flex items-start gap-3.5 mb-6">
+                          <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                            <User className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                          <div>
+                            <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                              {currentStep.previewMeta.heading}
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                              {currentStep.previewMeta.subtitle}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                              <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                                First Name
+                              </span>
+                              <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center text-sm text-[#64748B]">
+                                <span className="truncate">{currentStep.previewMeta.firstName}</span>
+                              </div>
+                            </div>
+                            <div>
+                              <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                                Last Name
+                              </span>
+                              <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center text-sm text-[#64748B]">
+                                <span className="truncate">{currentStep.previewMeta.lastName}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Date of Birth
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center text-sm text-[#64748B]">
+                              <span>{currentStep.previewMeta.dob}</span>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="w-full h-11 rounded-[12px] bg-[#0052CC] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-default mt-1"
+                          >
+                            <span>Continue</span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  </motion.div>
-                ))}
+                    )}
+
+                    {/* Preview: Parent Verification (Child Step 2) */}
+                    {currentStep.visualType === 'parent_verification' && (
+                      <div>
+                        <div className="flex items-start gap-3.5 mb-5">
+                          <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                            <Shield className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                          <div>
+                            <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                              Parent Verification
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                              A verification code will be sent to the parent’s BNXmail account.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Parent’s BNXmail Email Address
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center gap-2.5 text-sm">
+                              <Mail className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                              <span className="truncate text-[#64748B]">e.g., parent@bnxmail.com</span>
+                            </div>
+                          </div>
+
+                          <div>
+                            <div className="flex items-center justify-between mb-1.5">
+                              <span className="text-[13px] font-semibold text-[#0F172A]">
+                                Parent Verification Code
+                              </span>
+                              <span className="text-[11px] font-semibold text-[#0052CC]">
+                                Sent to parent BNXmail
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-6 gap-2">
+                              {['6', '3', '9', '1', '4', '8'].map((digit, idx) => (
+                                <div
+                                  key={idx}
+                                  className="h-11 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] text-[#0F172A] font-mono text-sm font-bold flex items-center justify-center"
+                                >
+                                  {digit}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 rounded-[10px] bg-[#F5F8FC] border border-[#DCE5F2] text-xs text-[#0F172A] flex items-start gap-2">
+                            <Shield className="h-4 w-4 text-[#0052CC] shrink-0 mt-0.5" strokeWidth={2} />
+                            <span>Parental verification is required before continuing.</span>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="w-full h-11 rounded-[12px] bg-[#0052CC] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-default"
+                          >
+                            <span>Verify Parent Approval</span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Preview: Choose Email Address */}
+                    {currentStep.visualType === 'choose_email' && (
+                      <div>
+                        <div className="flex items-start gap-3.5 mb-6">
+                          <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                            <Mail className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                          <div>
+                            <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                              {currentStep.previewMeta.heading}
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                              {currentStep.previewMeta.subtitle}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Email Address
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between gap-2 text-sm">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <Mail className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                                <span className="truncate text-[#64748B]">
+                                  {currentStep.previewMeta.username}
+                                </span>
+                              </div>
+                              <span className="text-xs font-semibold text-[#0052CC] bg-[#EAF2FF] px-2.5 py-1 rounded-md shrink-0">
+                                {currentStep.previewMeta.domain}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="p-3 rounded-[10px] bg-[#F5F8FC] border border-[#DCE5F2] flex items-center justify-between text-xs">
+                            <span className="text-[#475569] font-medium">Address Availability</span>
+                            <span className="inline-flex items-center gap-1 font-semibold text-[#0052CC]">
+                              <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
+                              <span>Available</span>
+                            </span>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="w-full h-11 rounded-[12px] bg-[#0052CC] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-default"
+                          >
+                            <span>Continue</span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Preview: Mobile Number Verification */}
+                    {currentStep.visualType === 'mobile_verification' && (
+                      <div>
+                        <div className="flex items-start gap-3.5 mb-5">
+                          <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                            <Smartphone className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                          <div>
+                            <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                              {currentStep.previewMeta.heading}
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                              {currentStep.previewMeta.subtitle}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Mobile Number
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between gap-2 text-sm">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <Smartphone className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                                <span className="truncate text-[#64748B]">{currentStep.previewMeta.phone}</span>
+                              </div>
+                              <span className="text-[11px] font-semibold text-[#0052CC] shrink-0">
+                                Send Code
+                              </span>
+                            </div>
+                          </div>
+
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Verification Code
+                            </span>
+                            <div className="grid grid-cols-6 gap-2">
+                              {['4', '8', '2', '9', '1', '5'].map((digit, idx) => (
+                                <div
+                                  key={idx}
+                                  className="h-11 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] text-[#0F172A] font-mono text-sm font-bold flex items-center justify-center"
+                                >
+                                  {digit}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="w-full h-11 rounded-[12px] bg-[#0052CC] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-default"
+                          >
+                            <span>Verify Mobile Number</span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Preview: Create Password */}
+                    {currentStep.visualType === 'create_password' && (
+                      <div>
+                        <div className="flex items-start gap-3.5 mb-5">
+                          <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                            <Lock className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                          <div>
+                            <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                              {currentStep.previewMeta.heading}
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                              {currentStep.previewMeta.subtitle}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Password
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between gap-2 text-sm">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <Lock className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                                <span className={showCreatePassword ? 'font-mono text-xs text-[#0F172A]' : 'text-[#64748B]'}>
+                                  {showCreatePassword ? '••••••••••••' : 'Create a strong password'}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => setShowCreatePassword((prev) => !prev)}
+                                aria-label={showCreatePassword ? 'Hide password preview' : 'Show password preview'}
+                                className="text-[#475569] hover:text-[#0F172A] p-1 rounded-md cursor-pointer"
+                              >
+                                {showCreatePassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                              </button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Confirm Password
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between gap-2 text-sm">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <Lock className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                                <span className={showConfirmPassword ? 'font-mono text-xs text-[#0F172A]' : 'text-[#64748B]'}>
+                                  {showConfirmPassword ? '••••••••••••' : 'Re-enter your password'}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => setShowConfirmPassword((prev) => !prev)}
+                                aria-label={showConfirmPassword ? 'Hide confirm password preview' : 'Show confirm password preview'}
+                                className="text-[#475569] hover:text-[#0F172A] p-1 rounded-md cursor-pointer"
+                              >
+                                {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                              </button>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="w-full h-11 rounded-[12px] bg-[#0052CC] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-default"
+                          >
+                            <span>{currentStep.previewMeta.ctaLabel}</span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Preview: Business Type Selection (Primary Business Step 1) */}
+                    {currentStep.visualType === 'business_type' && (
+                      <div>
+                        <div className="flex items-start gap-3.5 mb-5">
+                          <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                            <Building className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                          <div>
+                            <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                              Choose Business Type
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                              Select your business structure to preview its verification step.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          {[
+                            {
+                              id: 'sole',
+                              title: 'Sole Proprietorship',
+                              desc: 'Individual business owner or independent trader',
+                              icon: Briefcase
+                            },
+                            {
+                              id: 'organization',
+                              title: 'Organization',
+                              desc: 'Registered company, corporate team, or enterprise',
+                              icon: Building
+                            }
+                          ].map((entity) => {
+                            const EntityIcon = entity.icon;
+                            const isEntitySelected = businessEntityType === entity.id;
+                            return (
+                              <button
+                                key={entity.id}
+                                type="button"
+                                onClick={() => setBusinessEntityType(entity.id)}
+                                aria-pressed={isEntitySelected}
+                                className={`w-full text-left p-4 rounded-[12px] border transition-all duration-200 cursor-pointer flex items-center justify-between gap-3 ${
+                                  isEntitySelected
+                                    ? 'bg-[#F5F8FC] border-[#0052CC] ring-1 ring-[#0052CC]/20'
+                                    : 'bg-[#F8FAFC] border-[#DCE5F2] hover:border-[#0052CC]/40'
+                                }`}
+                              >
+                                <div className="flex items-center gap-3 min-w-0">
+                                  <div
+                                    className={`h-10 w-10 rounded-lg flex items-center justify-center shrink-0 ${
+                                      isEntitySelected ? 'bg-[#0052CC] text-white' : 'bg-[#EAF2FF] text-[#0052CC]'
+                                    }`}
+                                  >
+                                    <EntityIcon className="h-4 w-4" strokeWidth={1.9} />
+                                  </div>
+                                  <div className="min-w-0">
+                                    <span className="block text-sm font-bold text-[#0F172A]">
+                                      {entity.title}
+                                    </span>
+                                    <span className="block text-xs text-[#64748B] truncate">
+                                      {entity.desc}
+                                    </span>
+                                  </div>
+                                </div>
+                                <span
+                                  className={`h-5 w-5 rounded-full flex items-center justify-center shrink-0 ${
+                                    isEntitySelected ? 'bg-[#0052CC] text-white' : 'border border-[#DCE5F2] bg-white'
+                                  }`}
+                                >
+                                  {isEntitySelected && <Check className="h-3 w-3" strokeWidth={2.5} />}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Preview: Business Verification (Primary Business Step 2) */}
+                    {currentStep.visualType === 'business_verification' && (
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-5">
+                          <div className="flex items-start gap-3">
+                            <div className="h-11 w-11 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                              <Shield className="h-5 w-5" strokeWidth={1.9} />
+                            </div>
+                            <div>
+                              <h4 className="text-base font-bold text-[#0F172A] tracking-tight leading-snug">
+                                {businessEntityType === 'sole' ? 'Sole Proprietorship Verification' : 'Organization Verification'}
+                              </h4>
+                              <p className="walkthrough-body-text mt-0.5 text-xs">
+                                Required business details & domain check
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="inline-flex rounded-lg bg-[#F5F8FC] border border-[#DCE5F2] p-0.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => setBusinessEntityType('sole')}
+                              className={`px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors ${
+                                businessEntityType === 'sole' ? 'bg-[#0052CC] text-white' : 'text-[#64748B]'
+                              }`}
+                            >
+                              Sole Prop.
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setBusinessEntityType('organization')}
+                              className={`px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer transition-colors ${
+                                businessEntityType === 'organization' ? 'bg-[#0052CC] text-white' : 'text-[#64748B]'
+                              }`}
+                            >
+                              Org
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3.5">
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              {businessEntityType === 'sole' ? 'Business / Trade Name' : 'Organization Name'}
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center gap-2.5 text-sm text-[#64748B]">
+                              <Building className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                              <span className="truncate">
+                                {businessEntityType === 'sole' ? 'e.g., Studio Apex' : 'e.g., Acme Enterprises'}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Business Domain (DNS Onboarding)
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center justify-between gap-2 text-sm text-[#64748B]">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                <Globe className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                                <span className="truncate">
+                                  {businessEntityType === 'sole' ? 'e.g., studioapex.com' : 'e.g., acme-enterprises.com'}
+                                </span>
+                              </div>
+                              <span className="text-[11px] font-semibold text-[#0052CC] shrink-0">
+                                MX / SPF / DKIM
+                              </span>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="w-full h-11 rounded-[12px] bg-[#0052CC] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-default"
+                          >
+                            <span>
+                              {businessEntityType === 'sole' ? 'Verify Sole Proprietorship' : 'Verify Organization'}
+                            </span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Preview: Secondary Business Step 1 - Personal Name */}
+                    {currentStep.visualType === 'secondary_name' && (
+                      <div>
+                        <div className="flex items-start gap-3.5 mb-6">
+                          <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                            <User className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                          <div>
+                            <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                              Personal Name
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                              Enter your name to join an existing business account.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Your Name
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center gap-2.5 text-sm text-[#64748B]">
+                              <User className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                              <span className="truncate">e.g., Priya Menon</span>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="w-full h-11 rounded-[12px] bg-[#0052CC] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-default"
+                          >
+                            <span>Continue to Business Details</span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Preview: Secondary Business Step 2 - Business Details */}
+                    {currentStep.visualType === 'secondary_business' && (
+                      <div>
+                        <div className="flex items-start gap-3.5 mb-5">
+                          <div className="h-12 w-12 rounded-xl bg-[#EAF2FF] text-[#0052CC] flex items-center justify-center shrink-0">
+                            <Building className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                          <div>
+                            <h4 className="text-lg font-bold text-[#0F172A] tracking-tight leading-snug">
+                              Business Details
+                            </h4>
+                            <p className="walkthrough-body-text mt-0.5 text-[13px]">
+                              Enter your organization’s Business Name and Business ID.
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Business Name
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center gap-2.5 text-sm text-[#64748B]">
+                              <Building className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                              <span className="truncate">e.g., Acme Enterprises</span>
+                            </div>
+                          </div>
+
+                          <div>
+                            <span className="block text-[13px] font-semibold text-[#0F172A] mb-1.5">
+                              Business ID
+                            </span>
+                            <div className="w-full h-11 px-3.5 rounded-[10px] bg-[#F8FAFC] border border-[#DCE5F2] flex items-center gap-2.5 text-sm text-[#64748B]">
+                              <KeyRound className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.8} />
+                              <span className="truncate font-mono text-xs">e.g., BUS-482910</span>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            className="w-full h-11 rounded-[12px] bg-[#0052CC] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-default"
+                          >
+                            <span>Complete Secondary Setup</span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
         {/* Bottom Navigation Outside Main Container */}
-        {(() => {
-          const nextStep = steps.find((item) => item.id === activeStep + 1);
-          return (
-            <div className="max-w-5xl mx-auto mt-6 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
-              {activeStep > 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setActiveStep(activeStep - 1)}
-                  className="h-11 px-5 rounded-[12px] bg-white hover:bg-[#F5F8FC] border border-[#DCE5F2] hover:border-[#0052CC]/35 text-[#0052CC] text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/30"
-                >
-                  <ArrowLeft className="h-4 w-4 text-[#0052CC]" strokeWidth={2} />
-                  <span>Previous Step</span>
-                </button>
-              ) : (
-                <div className="hidden sm:block" />
-              )}
+        <div className="max-w-5xl mx-auto mt-6 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          {currentStep.id > 1 ? (
+            <button
+              type="button"
+              onClick={() => setActiveStep(currentStep.id - 1)}
+              className="h-11 px-5 rounded-[12px] bg-white hover:bg-[#F5F8FC] border border-[#DCE5F2] hover:border-[#0052CC]/35 text-[#0052CC] text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/30"
+            >
+              <ArrowLeft className="h-4 w-4 text-[#0052CC]" strokeWidth={2} />
+              <span>Previous Step</span>
+            </button>
+          ) : (
+            <div className="hidden sm:block" />
+          )}
 
-              {activeStep < 4 && nextStep ? (
-                <button
-                  type="button"
-                  onClick={() => setActiveStep(activeStep + 1)}
-                  className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
-                >
-                  <span>Next: {nextStep.shortTitle}</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleStartSignIn}
-                  className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
-                >
-                  <LogIn className="h-4 w-4" strokeWidth={2} />
-                  <span>Ready to Sign In</span>
-                </button>
-              )}
-            </div>
-          );
-        })()}
+          {currentStep.id < totalSteps && nextRegistrationStep ? (
+            <button
+              type="button"
+              onClick={() => setActiveStep(currentStep.id + 1)}
+              className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
+            >
+              <span>Next: {nextRegistrationStep.shortTitle}</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={2} />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleStartSignIn}
+              className="h-11 px-6 rounded-[12px] bg-[#0052CC] hover:bg-[#0043A8] border border-transparent text-white text-sm font-semibold transition-colors duration-200 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]/40 focus-visible:ring-offset-2"
+            >
+              <LogIn className="h-4 w-4" strokeWidth={2} />
+              <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
+            </button>
+          )}
+        </div>
       </section>
 
       {/* ========================================================================= */}
