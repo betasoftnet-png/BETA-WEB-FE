@@ -123,7 +123,7 @@ export default function Support() {
         }
       }
       setStatus('success');
-      setFeedbackMsg('Your support ticket has been lodged! Our engineering team will contact you shortly.');
+      setFeedbackMsg('Your support ticket has been lodged! Our team will contact you shortly.');
       // Reset form fields
       setName('');
       setEmail('');
