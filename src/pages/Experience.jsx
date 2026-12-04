@@ -1,6 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Shield,
   LogIn,
@@ -38,10 +38,153 @@ import { AuthContext } from '../context/AuthContext';
 export default function Experience() {
   const { user, redirectToSSO } = useContext(AuthContext);
   const navigate = useNavigate();
+  const prefersReducedMotion = useReducedMotion();
 
   const [activeStep, setActiveStep] = useState(1);
   const [showPreviewPassword, setShowPreviewPassword] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
+
+  const heroHeadingWords = [
+    { text: 'Master', accent: false },
+    { text: 'the', accent: false },
+    { text: 'BETA', accent: true },
+    { text: 'Login', accent: true },
+    { text: 'Experience', accent: false }
+  ];
+
+  const heroDescriptionLines = [
+    'A guided, step-by-step walkthrough detailing how our Single Sign-On',
+    '(SSO) gateway and B2Auth security verify your identity before granting',
+    'access to your candidate portal and enterprise workspaces.'
+  ];
+
+  const heroRootVariants = {
+    hidden: {},
+    visible: {}
+  };
+
+  const heroBadgeVariants = {
+    hidden: { opacity: 0, scale: 0.86, y: 12 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const heroHeadingContainerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren: 0.16,
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const heroHeadingWordVariants = {
+    hidden: {
+      y: '115%',
+      opacity: 0,
+      filter: 'blur(8px)'
+    },
+    visible: {
+      y: '0%',
+      opacity: 1,
+      filter: 'blur(0px)',
+      transition: {
+        duration: 0.62,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const heroDescContainerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren: 0.52,
+        staggerChildren: 0.12
+      }
+    }
+  };
+
+  const heroDescLineVariants = {
+    hidden: {
+      y: '105%',
+      opacity: 0
+    },
+    visible: {
+      y: '0%',
+      opacity: 1,
+      transition: {
+        duration: 0.55,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const heroButtonsContainerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren: 0.82,
+        staggerChildren: 0.12
+      }
+    }
+  };
+
+  const heroButtonItemVariants = {
+    hidden: {
+      y: 24,
+      scale: 0.94,
+      opacity: 0
+    },
+    visible: {
+      y: 0,
+      scale: 1,
+      opacity: 1,
+      transition: {
+        type: 'spring',
+        stiffness: 150,
+        damping: 20,
+        mass: 0.85
+      }
+    }
+  };
+
+  const heroCardsContainerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren: 1.05,
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const heroCardItemVariants = {
+    hidden: {
+      y: 60,
+      scale: 0.95,
+      opacity: 0
+    },
+    visible: {
+      y: 0,
+      scale: 1,
+      opacity: 1,
+      transition: {
+        type: 'spring',
+        stiffness: 115,
+        damping: 18,
+        mass: 0.9
+      }
+    }
+  };
 
   // BNX Mail Login Guide State
   const [bnxAccountType, setBnxAccountType] = useState('child'); // 'child' | 'business'
@@ -375,78 +518,83 @@ export default function Experience() {
           box-shadow: 0 12px 30px -4px rgba(0, 74, 173, 0.12) !important;
         }
 
-        @keyframes heroFadeUp {
+        @keyframes heroWaveDriftOne {
           0% {
-            opacity: 0;
-            transform: translate3d(0, 14px, 0);
+            transform: translate3d(-4%, 0%, 0) rotate(0deg) scale(1);
+          }
+          50% {
+            transform: translate3d(4%, -3%, 0) rotate(2deg) scale(1.04);
           }
           100% {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
+            transform: translate3d(-2%, 2%, 0) rotate(-1deg) scale(1.01);
           }
         }
 
-        @keyframes heroHeadingReveal {
+        @keyframes heroWaveDriftTwo {
           0% {
-            opacity: 0;
-            transform: translate3d(0, 20px, 0);
-            filter: blur(6px);
+            transform: translate3d(3%, 2%, 0) rotate(0deg) scale(1);
+          }
+          50% {
+            transform: translate3d(-4%, -2%, 0) rotate(-2.5deg) scale(1.05);
           }
           100% {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-            filter: blur(0);
+            transform: translate3d(2%, 0%, 0) rotate(1deg) scale(1.02);
           }
         }
 
-        @keyframes heroCardRise {
+        @keyframes heroWaveDriftThree {
           0% {
-            opacity: 0;
-            transform: translate3d(0, 20px, 0);
+            transform: translate3d(0%, 0%, 0) scaleX(1) scaleY(1);
+          }
+          50% {
+            transform: translate3d(-3%, -4%, 0) scaleX(1.06) scaleY(0.96);
           }
           100% {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
+            transform: translate3d(3%, 2%, 0) scaleX(0.98) scaleY(1.03);
           }
         }
 
-        .hero-enter-badge {
-          animation: heroFadeUp 550ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
-          will-change: opacity, transform;
+        .hero-wave-layer {
+          position: absolute;
+          pointer-events: none;
+          will-change: transform;
         }
 
-        .hero-enter-heading {
-          animation: heroHeadingReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
-          will-change: opacity, transform, filter;
+        .hero-wave-1 {
+          top: -18%;
+          left: -12%;
+          width: 72%;
+          height: 68%;
+          border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+          background: radial-gradient(ellipse at 40% 45%, rgba(219, 234, 254, 0.52) 0%, rgba(239, 246, 255, 0.24) 55%, transparent 78%);
+          animation: heroWaveDriftOne 20s ease-in-out infinite alternate;
         }
 
-        .hero-enter-desc {
-          animation: heroFadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
-          will-change: opacity, transform;
+        .hero-wave-2 {
+          top: 8%;
+          right: -14%;
+          width: 68%;
+          height: 74%;
+          border-radius: 55% 45% 42% 58% / 52% 56% 44% 48%;
+          background: radial-gradient(ellipse at 60% 45%, rgba(191, 219, 254, 0.36) 0%, rgba(224, 239, 255, 0.18) 55%, transparent 78%);
+          animation: heroWaveDriftTwo 24s ease-in-out infinite alternate;
         }
 
-        .hero-enter-actions {
-          animation: heroFadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
-          will-change: opacity, transform;
-        }
-
-        .hero-enter-card {
-          animation: heroCardRise 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-card-delay, 800ms) both;
-          will-change: opacity, transform;
+        .hero-wave-3 {
+          bottom: -24%;
+          left: -8%;
+          width: 116%;
+          height: 58%;
+          border-radius: 52% 48% 0 0 / 72% 64% 0 0;
+          background: linear-gradient(180deg, rgba(219, 234, 254, 0.28) 0%, rgba(239, 246, 255, 0.14) 52%, transparent 100%);
+          animation: heroWaveDriftThree 18s ease-in-out infinite alternate;
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hero-enter-badge,
-          .hero-enter-heading,
-          .hero-enter-desc,
-          .hero-enter-actions,
-          .hero-enter-card {
+          .hero-wave-layer {
             animation: none !important;
-            opacity: 1 !important;
             transform: none !important;
-            filter: none !important;
           }
-          .hero-feature-card,
           .hero-btn-arrow {
             transition: none !important;
             transform: none !important;
@@ -455,68 +603,129 @@ export default function Experience() {
       `}</style>
 
       {/* Hero Header Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12 text-center relative z-10">
-        <div className="hero-enter-badge inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#004AAD] text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
-          <Sparkles className="h-4 w-4 text-[#004AAD]" />
-          <span>Interactive Onboarding & Login Guide</span>
+      <section className="relative overflow-hidden pt-8 sm:pt-12 pb-12">
+        {/* Subtle Continuous Light-Blue Wave Gradient Layers */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="hero-wave-layer hero-wave-1" />
+          <div className="hero-wave-layer hero-wave-2" />
+          <div className="hero-wave-layer hero-wave-3" />
         </div>
 
-        <h1 className="hero-enter-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif] max-w-4xl mx-auto leading-tight sm:leading-tight">
-          Master the <span className="text-[#004AAD]">BETA Login</span> Experience
-        </h1>
-
-        <p className="hero-enter-desc mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
-          A guided, step-by-step walkthrough detailing how our Single Sign-On (SSO) gateway and B2Auth security verify your identity before granting access to your candidate portal and enterprise workspaces.
-        </p>
-
-        {/* Quick Action Buttons */}
-        <div className="hero-enter-actions mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto">
-          <button
-            type="button"
-            onClick={handleStartSignIn}
-            className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-[#004AAD] hover:bg-[#003A8C] active:bg-[#002D7A] border border-transparent text-white text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/40 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5 cursor-pointer"
+        <motion.div
+          variants={heroRootVariants}
+          initial={prefersReducedMotion ? 'visible' : 'hidden'}
+          animate="visible"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
+        >
+          <motion.div
+            variants={heroBadgeVariants}
+            className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#004AAD] text-xs font-bold uppercase tracking-wider mb-6 shadow-sm"
           >
-            <LogIn className="h-4 w-4 shrink-0 text-blue-100" strokeWidth={1.9} />
-            <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
-            <ArrowRight className="hero-btn-arrow h-4 w-4 shrink-0 text-blue-100 group-hover:text-white group-hover:translate-x-0.5 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
-          </button>
+            <Sparkles className="h-4 w-4 text-[#004AAD]" />
+            <span>Interactive Onboarding & Login Guide</span>
+          </motion.div>
 
-          <a
-            href="#steps-guide"
-            className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-white hover:bg-[#F4F8FF] active:bg-[#EAF2FF] border border-[#004AAD]/22 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
+          <motion.h1
+            variants={heroHeadingContainerVariants}
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif] max-w-4xl mx-auto leading-tight sm:leading-tight"
           >
-            <span>View Step-by-Step Guide</span>
-            <ChevronDown className="hero-btn-arrow h-4 w-4 shrink-0 text-[#004AAD]/75 group-hover:text-[#004AAD] group-hover:translate-y-0.5 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
-          </a>
-        </div>
+            {heroHeadingWords.map((word, idx) => (
+              <React.Fragment key={word.text}>
+                <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+                  <motion.span
+                    variants={heroHeadingWordVariants}
+                    className={`inline-block will-change-transform ${word.accent ? 'text-[#004AAD]' : ''}`}
+                  >
+                    {word.text}
+                  </motion.span>
+                </span>
+                {idx < heroHeadingWords.length - 1 && ' '}
+              </React.Fragment>
+            ))}
+          </motion.h1>
 
-        {/* Key Feature Badges */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto text-left">
-          {[
-            { icon: Shield, title: 'Zero Trust Security', desc: 'SHA-256 encrypted SSO' },
-            { icon: Zap, title: '1-Click Access', desc: 'Unified single credentials' },
-            { icon: UserCheck, title: 'Candidate Portal', desc: 'Live interview tracking' },
-            { icon: Smartphone, title: 'Multi-Device Ready', desc: 'Desktop, mobile & tablet' }
-          ].map((feature, i) => (
-            <div
-              key={i}
-              className="hero-enter-card h-full"
-              style={{ '--hero-card-delay': `${800 + i * 150}ms` }}
-            >
-              <div className="hero-feature-card group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_10px_24px_-8px_rgba(0,74,173,0.14)] hover:-translate-y-[3px] transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out flex flex-col items-start">
-                <div className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200">
-                  <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                </div>
-                <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
-                  {feature.title}
-                </h3>
-                <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
-                  {feature.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+          <motion.p
+            variants={heroDescContainerVariants}
+            className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal"
+          >
+            {heroDescriptionLines.map((line, idx) => (
+              <span key={idx} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
+                <motion.span variants={heroDescLineVariants} className="block will-change-transform">
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </motion.p>
+
+          {/* Quick Action Buttons */}
+          <motion.div
+            variants={heroButtonsContainerVariants}
+            className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto"
+          >
+            <motion.div variants={heroButtonItemVariants} className="w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={handleStartSignIn}
+                className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-[#004AAD] hover:bg-[#003A8C] active:bg-[#002D7A] border border-transparent text-white text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/40 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <LogIn className="h-4 w-4 shrink-0 text-blue-100" strokeWidth={1.9} />
+                <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
+                <ArrowRight className="hero-btn-arrow h-4 w-4 shrink-0 text-blue-100 group-hover:text-white group-hover:translate-x-1 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
+              </button>
+            </motion.div>
+
+            <motion.div variants={heroButtonItemVariants} className="w-full sm:w-auto">
+              <a
+                href="#steps-guide"
+                className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-white hover:bg-[#F4F8FF] active:bg-[#EAF2FF] border border-[#004AAD]/22 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
+              >
+                <span>View Step-by-Step Guide</span>
+                <ChevronDown className="hero-btn-arrow h-4 w-4 shrink-0 text-[#004AAD]/75 group-hover:text-[#004AAD] group-hover:translate-y-0.5 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* Key Feature Badges */}
+          <motion.div
+            variants={heroCardsContainerVariants}
+            className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto text-left"
+          >
+            {[
+              { icon: Shield, title: 'Zero Trust Security', desc: 'SHA-256 encrypted SSO' },
+              { icon: Zap, title: '1-Click Access', desc: 'Unified single credentials' },
+              { icon: UserCheck, title: 'Candidate Portal', desc: 'Live interview tracking' },
+              { icon: Smartphone, title: 'Multi-Device Ready', desc: 'Desktop, mobile & tablet' }
+            ].map((feature, i) => (
+              <motion.div
+                key={i}
+                variants={heroCardItemVariants}
+                className="h-full will-change-transform"
+              >
+                <motion.div
+                  whileHover={
+                    prefersReducedMotion
+                      ? undefined
+                      : {
+                          y: -6,
+                          transition: { type: 'spring', stiffness: 260, damping: 20 }
+                        }
+                  }
+                  className="group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_14px_28px_-10px_rgba(0,74,173,0.16)] transition-[background-color,border-color,box-shadow] duration-300 flex flex-col items-start"
+                >
+                  <div className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200">
+                    <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+                  </div>
+                  <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
+                    {feature.desc}
+                  </p>
+                </motion.div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Main Step-by-Step Login Guide */}
