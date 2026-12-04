@@ -374,45 +374,103 @@ export default function Experience() {
           border-color: #004AAD !important;
           box-shadow: 0 12px 30px -4px rgba(0, 74, 173, 0.12) !important;
         }
+
+        @keyframes heroFadeUp {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+
+        @keyframes heroHeadingReveal {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            filter: blur(6px);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            filter: blur(0);
+          }
+        }
+
+        @keyframes heroCardRise {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+          }
+          100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+          }
+        }
+
+        .hero-enter-badge {
+          animation: heroFadeUp 550ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+          will-change: opacity, transform;
+        }
+
+        .hero-enter-heading {
+          animation: heroHeadingReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+          will-change: opacity, transform, filter;
+        }
+
+        .hero-enter-desc {
+          animation: heroFadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both;
+          will-change: opacity, transform;
+        }
+
+        .hero-enter-actions {
+          animation: heroFadeUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 600ms both;
+          will-change: opacity, transform;
+        }
+
+        .hero-enter-card {
+          animation: heroCardRise 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--hero-card-delay, 800ms) both;
+          will-change: opacity, transform;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hero-enter-badge,
+          .hero-enter-heading,
+          .hero-enter-desc,
+          .hero-enter-actions,
+          .hero-enter-card {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+            filter: none !important;
+          }
+          .hero-feature-card,
+          .hero-btn-arrow {
+            transition: none !important;
+            transform: none !important;
+          }
+        }
       `}</style>
 
       {/* Hero Header Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12 text-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#004AAD] text-xs font-bold uppercase tracking-wider mb-6 shadow-sm"
-        >
+        <div className="hero-enter-badge inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[#004AAD] text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
           <Sparkles className="h-4 w-4 text-[#004AAD]" />
           <span>Interactive Onboarding & Login Guide</span>
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif] max-w-4xl mx-auto leading-tight sm:leading-tight"
-        >
+        <h1 className="hero-enter-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight font-['Plus_Jakarta_Sans',sans-serif] max-w-4xl mx-auto leading-tight sm:leading-tight">
           Master the <span className="text-[#004AAD]">BETA Login</span> Experience
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal"
-        >
+        <p className="hero-enter-desc mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
           A guided, step-by-step walkthrough detailing how our Single Sign-On (SSO) gateway and B2Auth security verify your identity before granting access to your candidate portal and enterprise workspaces.
-        </motion.p>
+        </p>
 
         {/* Quick Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto"
-        >
+        <div className="hero-enter-actions mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto">
           <button
             type="button"
             onClick={handleStartSignIn}
@@ -420,7 +478,7 @@ export default function Experience() {
           >
             <LogIn className="h-4 w-4 shrink-0 text-blue-100" strokeWidth={1.9} />
             <span>{user ? 'Go to Your Dashboard' : 'Proceed to Sign In'}</span>
-            <ArrowRight className="h-4 w-4 shrink-0 text-blue-100 group-hover:text-white transition-colors duration-200" strokeWidth={1.9} />
+            <ArrowRight className="hero-btn-arrow h-4 w-4 shrink-0 text-blue-100 group-hover:text-white group-hover:translate-x-0.5 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
           </button>
 
           <a
@@ -428,9 +486,9 @@ export default function Experience() {
             className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-white hover:bg-[#F4F8FF] active:bg-[#EAF2FF] border border-[#004AAD]/22 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
           >
             <span>View Step-by-Step Guide</span>
-            <ChevronDown className="h-4 w-4 shrink-0 text-[#004AAD]/75 group-hover:text-[#004AAD] transition-colors duration-200" strokeWidth={1.9} />
+            <ChevronDown className="hero-btn-arrow h-4 w-4 shrink-0 text-[#004AAD]/75 group-hover:text-[#004AAD] group-hover:translate-y-0.5 transition-[transform,color] duration-200 ease-out" strokeWidth={1.9} />
           </a>
-        </motion.div>
+        </div>
 
         {/* Key Feature Badges */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto text-left">
@@ -442,17 +500,20 @@ export default function Experience() {
           ].map((feature, i) => (
             <div
               key={i}
-              className="group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_4px_14px_-4px_rgba(0,74,173,0.08)] transition-[background-color,border-color,box-shadow] duration-200 flex flex-col items-start"
+              className="hero-enter-card h-full"
+              style={{ '--hero-card-delay': `${800 + i * 150}ms` }}
             >
-              <div className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200">
-                <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+              <div className="hero-feature-card group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_10px_24px_-8px_rgba(0,74,173,0.14)] hover:-translate-y-[3px] transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out flex flex-col items-start">
+                <div className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200">
+                  <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+                </div>
+                <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
+                  {feature.title}
+                </h3>
+                <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
+                  {feature.desc}
+                </p>
               </div>
-              <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
-                {feature.title}
-              </h3>
-              <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
-                {feature.desc}
-              </p>
             </div>
           ))}
         </div>
