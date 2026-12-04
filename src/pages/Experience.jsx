@@ -64,13 +64,12 @@ export default function Experience() {
   };
 
   const heroBadgeVariants = {
-    hidden: { opacity: 0, scale: 0.86, y: 12 },
+    hidden: { opacity: 0, y: -30 },
     visible: {
       opacity: 1,
-      scale: 1,
       y: 0,
       transition: {
-        duration: 0.5,
+        duration: 0.6,
         ease: [0.22, 1, 0.36, 1]
       }
     }
@@ -80,7 +79,7 @@ export default function Experience() {
     hidden: {},
     visible: {
       transition: {
-        delayChildren: 0.16,
+        delayChildren: 0.2,
         staggerChildren: 0.1
       }
     }
@@ -97,7 +96,7 @@ export default function Experience() {
       opacity: 1,
       filter: 'blur(0px)',
       transition: {
-        duration: 0.62,
+        duration: 0.65,
         ease: [0.22, 1, 0.36, 1]
       }
     }
@@ -107,22 +106,24 @@ export default function Experience() {
     hidden: {},
     visible: {
       transition: {
-        delayChildren: 0.52,
-        staggerChildren: 0.12
+        delayChildren: 0.6,
+        staggerChildren: 0.15
       }
     }
   };
 
   const heroDescLineVariants = {
     hidden: {
-      y: '105%',
-      opacity: 0
+      y: 30,
+      opacity: 0,
+      filter: 'blur(6px)'
     },
     visible: {
-      y: '0%',
+      y: 0,
       opacity: 1,
+      filter: 'blur(0px)',
       transition: {
-        duration: 0.55,
+        duration: 0.6,
         ease: [0.22, 1, 0.36, 1]
       }
     }
@@ -132,27 +133,42 @@ export default function Experience() {
     hidden: {},
     visible: {
       transition: {
-        delayChildren: 0.82,
-        staggerChildren: 0.12
+        delayChildren: 0.95,
+        staggerChildren: 0.1
       }
     }
   };
 
-  const heroButtonItemVariants = {
+  const heroLeftButtonVariants = {
     hidden: {
-      y: 24,
+      x: -48,
       scale: 0.94,
       opacity: 0
     },
     visible: {
-      y: 0,
+      x: 0,
       scale: 1,
       opacity: 1,
       transition: {
-        type: 'spring',
-        stiffness: 150,
-        damping: 20,
-        mass: 0.85
+        duration: 0.65,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const heroRightButtonVariants = {
+    hidden: {
+      x: 48,
+      scale: 0.94,
+      opacity: 0
+    },
+    visible: {
+      x: 0,
+      scale: 1,
+      opacity: 1,
+      transition: {
+        duration: 0.65,
+        ease: [0.22, 1, 0.36, 1]
       }
     }
   };
@@ -161,8 +177,8 @@ export default function Experience() {
     hidden: {},
     visible: {
       transition: {
-        delayChildren: 1.05,
-        staggerChildren: 0.15
+        delayChildren: 1.25,
+        staggerChildren: 0.2
       }
     }
   };
@@ -178,10 +194,50 @@ export default function Experience() {
       scale: 1,
       opacity: 1,
       transition: {
-        type: 'spring',
-        stiffness: 115,
-        damping: 18,
-        mass: 0.9
+        duration: 0.65,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const heroCardInnerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren: 0.14,
+        staggerChildren: 0.08
+      }
+    }
+  };
+
+  const heroCardIconVariants = {
+    hidden: {
+      y: 12,
+      scale: 0.82,
+      opacity: 0
+    },
+    visible: {
+      y: 0,
+      scale: 1,
+      opacity: 1,
+      transition: {
+        duration: 0.42,
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }
+  };
+
+  const heroCardContentVariants = {
+    hidden: {
+      y: 12,
+      opacity: 0
+    },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.45,
+        ease: [0.22, 1, 0.36, 1]
       }
     }
   };
@@ -649,11 +705,9 @@ export default function Experience() {
             className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal"
           >
             {heroDescriptionLines.map((line, idx) => (
-              <span key={idx} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-                <motion.span variants={heroDescLineVariants} className="block will-change-transform">
-                  {line}
-                </motion.span>
-              </span>
+              <motion.span key={idx} variants={heroDescLineVariants} className="block will-change-transform">
+                {line}
+              </motion.span>
             ))}
           </motion.p>
 
@@ -662,7 +716,7 @@ export default function Experience() {
             variants={heroButtonsContainerVariants}
             className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-3.5 max-w-2xl mx-auto"
           >
-            <motion.div variants={heroButtonItemVariants} className="w-full sm:w-auto">
+            <motion.div variants={heroLeftButtonVariants} className="w-full sm:w-auto will-change-transform">
               <button
                 type="button"
                 onClick={handleStartSignIn}
@@ -674,7 +728,7 @@ export default function Experience() {
               </button>
             </motion.div>
 
-            <motion.div variants={heroButtonItemVariants} className="w-full sm:w-auto">
+            <motion.div variants={heroRightButtonVariants} className="w-full sm:w-auto will-change-transform">
               <a
                 href="#steps-guide"
                 className="group w-full sm:w-auto h-12 px-6 rounded-xl bg-white hover:bg-[#F4F8FF] active:bg-[#EAF2FF] border border-[#004AAD]/22 hover:border-[#004AAD]/45 text-[#0F172A] hover:text-[#004AAD] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-200 shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]/35 focus-visible:ring-offset-2 inline-flex items-center justify-center gap-2"
@@ -702,6 +756,7 @@ export default function Experience() {
                 className="h-full will-change-transform"
               >
                 <motion.div
+                  variants={heroCardInnerVariants}
                   whileHover={
                     prefersReducedMotion
                       ? undefined
@@ -712,15 +767,20 @@ export default function Experience() {
                   }
                   className="group h-full p-5 sm:p-6 rounded-xl bg-white/95 hover:bg-white border border-slate-200/90 hover:border-[#004AAD]/30 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_14px_28px_-10px_rgba(0,74,173,0.16)] transition-[background-color,border-color,box-shadow] duration-300 flex flex-col items-start"
                 >
-                  <div className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200">
+                  <motion.div
+                    variants={heroCardIconVariants}
+                    className="h-10 w-10 rounded-lg bg-[#EFF6FF] group-hover:bg-[#E3EEFF] border border-[#004AAD]/12 group-hover:border-[#004AAD]/25 text-[#004AAD] flex items-center justify-center shrink-0 mb-4 transition-colors duration-200"
+                  >
                     <feature.icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
-                  </div>
-                  <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
-                    {feature.desc}
-                  </p>
+                  </motion.div>
+                  <motion.div variants={heroCardContentVariants}>
+                    <h3 className="text-[15px] font-semibold text-slate-900 leading-snug tracking-tight">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] text-slate-500 leading-relaxed">
+                      {feature.desc}
+                    </p>
+                  </motion.div>
                 </motion.div>
               </motion.div>
             ))}
