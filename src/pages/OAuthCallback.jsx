@@ -45,14 +45,21 @@ export default function OAuthCallback() {
           throw new Error(tokenResponse.data?.message || 'Token exchange failed.');
         }
 
-        const accessToken = tokenResponse.data.data.access_token;
+        const accessToken = tokenResponse.data.data?.access_token;
+        if (!accessToken) {
+          throw new Error('Access token missing from token exchange response.');
+        }
         
         // Save token temporarily so subsequent requests capture it
         localStorage.setItem('beta_token', accessToken);
 
-        // Step 2: Fetch User Profile
+        // Step 2: Fetch User Profile with explicit fresh token
         setStatus('profile');
-        const profileResponse = await api.get('/api/users/me');
+        const profileResponse = await api.get('/api/users/me', {
+          headers: {
+            'Authorization': `Bearer ${accessToken}`
+          }
+        });
 
         if (!profileResponse.data || !profileResponse.data.success) {
           throw new Error(profileResponse.data?.message || 'Failed to retrieve user profile.');

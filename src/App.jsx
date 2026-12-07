@@ -44,6 +44,8 @@ function AppContent() {
       const exchangeCode = async () => {
         setVerifyingSSO(true);
         setSsoError('');
+        // Clear any stale/revoked token before exchanging the new authorization code
+        localStorage.removeItem('beta_token');
         try {
           // Step 1: Exchange Auth Code for JWT Token
           const tokenResponse = await api.post('/api/oauth/token', {
@@ -57,13 +59,20 @@ function AppContent() {
             throw new Error(tokenResponse.data?.message || 'Token exchange failed.');
           }
 
-          const accessToken = tokenResponse.data.data.access_token;
+          const accessToken = tokenResponse.data.data?.access_token;
+          if (!accessToken) {
+            throw new Error('Access token missing from token exchange response.');
+          }
           
-          // Save token temporarily so subsequent requests capture it
+          // Save token so subsequent requests capture it
           localStorage.setItem('beta_token', accessToken);
 
-          // Step 2: Fetch User Profile
-          const profileResponse = await api.get('/api/users/me');
+          // Step 2: Fetch User Profile with explicit fresh Bearer token
+          const profileResponse = await api.get('/api/users/me', {
+            headers: {
+              'Authorization': `Bearer ${accessToken}`
+            }
+          });
 
           if (!profileResponse.data || !profileResponse.data.success) {
             throw new Error(profileResponse.data?.message || 'Failed to retrieve user profile.');
